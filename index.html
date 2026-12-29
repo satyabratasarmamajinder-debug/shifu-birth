@@ -1,0 +1,717 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffe1ec">
+
+<title>Happy Birthday Shifa! 💗</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: 'Trebuchet MS', sans-serif;
+  background: linear-gradient(135deg,#ffe1ec,#fff4f7,#fbd8e8);
+  color: #a34f70;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.screen {
+  min-height: 100vh;
+  padding: 35px 18px;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.screen.active {
+  display: flex;
+  animation: fadeIn .7s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+h1 {
+  font-size: clamp(29px, 8vw, 45px);
+  margin: 15px 0;
+  text-shadow: 0 3px 12px #f7a6c3;
+}
+
+h2 {
+  margin-bottom: 15px;
+}
+
+p {
+  line-height: 1.8;
+}
+
+.animal {
+  font-size: 85px;
+  animation: bounce 1.5s infinite ease-in-out;
+}
+
+.cat {
+  font-size: 65px;
+  animation: wiggle 2s infinite ease-in-out;
+}
+
+.animals {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+@keyframes bounce {
+  0%,100% {
+    transform: translateY(0) rotate(-5deg);
+  }
+  50% {
+    transform: translateY(-18px) rotate(5deg);
+  }
+}
+
+@keyframes wiggle {
+  0%,100% {
+    transform: rotate(-8deg);
+  }
+  50% {
+    transform: rotate(8deg);
+  }
+}
+
+.card {
+  width: min(100%, 440px);
+  padding: 27px 21px;
+  border-radius: 25px;
+  background: rgba(255,255,255,.88);
+  box-shadow: 0 10px 35px #c77e9b44;
+  margin-top: 15px;
+}
+
+.card p {
+  font-size: 16px;
+}
+
+button {
+  border: none;
+  padding: 14px 25px;
+  margin: 10px 0;
+  border-radius: 30px;
+  background: #f78caf;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .25s;
+  box-shadow: 0 5px 15px #e99ab555;
+}
+
+button:hover {
+  transform: scale(1.06);
+  background: #e96c98;
+}
+
+button:active {
+  transform: scale(.96);
+}
+
+button:disabled {
+  opacity: .6;
+}
+
+.option {
+  display: block;
+  width: 100%;
+  margin: 12px 0;
+  background: #ffe0eb;
+  color: #a34f70;
+}
+
+.option:hover {
+  background: #ffc4d8;
+}
+
+#feedback {
+  font-weight: bold;
+  min-height: 45px;
+  padding-top: 10px;
+}
+
+.small {
+  font-size: 13px;
+  opacity: .75;
+  margin-top: 20px;
+}
+
+.gift {
+  font-size: 115px;
+  cursor: pointer;
+  animation: bounce 1.3s infinite;
+  margin: 25px 0;
+  user-select: none;
+}
+
+.letter {
+  font-size: 16px;
+  line-height: 2;
+  text-align: center;
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  pointer-events: none;
+  animation: rise 5s linear forwards;
+  z-index: 10;
+}
+
+@keyframes rise {
+  0% {
+    transform: translateY(0) rotate(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* PHOTO FRAME */
+
+.photo-section {
+  width: min(100%, 440px);
+  margin-top: 35px;
+}
+
+.photo-card {
+  background: white;
+  padding: 12px 12px 18px;
+  border-radius: 18px;
+  box-shadow: 0 10px 35px #c77e9b66;
+  transform: rotate(-1deg);
+  margin-top: 20px;
+}
+
+.photo-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+.photo-caption {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 17px;
+  padding: 15px 5px 0;
+  line-height: 1.7;
+}
+
+.photo-error {
+  display: none;
+  padding: 25px 10px;
+  color: #a34f70;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.footer {
+  margin-top: 25px;
+  font-size: 13px;
+  color: #bd7895;
+}
+
+@media(max-width:400px) {
+  .animal {
+    font-size: 70px;
+  }
+
+  .cat {
+    font-size: 52px;
+  }
+
+  .card {
+    padding: 22px 16px;
+  }
+
+  .letter {
+    font-size: 15px;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SCREEN 1: WELCOME -->
+
+<section class="screen active" id="home">
+
+  <div class="cat">🐱</div>
+  <div class="animal">🧸</div>
+
+  <h1>Hey Shifa! 🎀</h1>
+
+  <p>A tiny birthday adventure awaits you...</p>
+
+  <div class="card">
+
+    <h2>Welcome, Birthday Girl! 💗</h2>
+
+    <p>
+      I made a little surprise just for you.
+      <br><br>
+      But before you get your birthday gift,
+      you have to complete a tiny challenge!
+      <br><br>
+      Are you ready?
+    </p>
+
+    <button onclick="go('riddle')">
+      Let's Play, Shifa! 🐾
+    </button>
+
+  </div>
+
+  <p class="small">
+    Your little bear is waiting for you! 🧸
+  </p>
+
+</section>
+
+
+<!-- SCREEN 2: NAME RIDDLE -->
+
+<section class="screen" id="riddle">
+
+  <div class="cat">🐈</div>
+
+  <h1>A Little Mystery! 🧐</h1>
+
+  <div class="card">
+
+    <h2>Can you guess the name? 🌷</h2>
+
+    <p>
+      I have five letters, and each one
+      begins a beautiful little word.
+      <br><br>
+
+      <b>S</b> — Starts with a Smile 😊
+      <br>
+      <b>H</b> — Begins with Happiness 💗
+      <br>
+      <b>I</b> — Starts with Imagination ✨
+      <br>
+      <b>F</b> — Begins with Forever 🌸
+      <br>
+      <b>A</b> — Starts with Always 🥰
+
+      <br><br>
+
+      Put these five letters together.
+      <br>
+      Whose beautiful name do they spell?
+    </p>
+
+    <button class="option" onclick="answer(false)">
+      A. Sarah 🌼
+    </button>
+
+    <button class="option" onclick="answer(true)">
+      B. SHIFA 💗
+    </button>
+
+    <button class="option" onclick="answer(false)">
+      C. Aisha 🌷
+    </button>
+
+    <p id="feedback"></p>
+
+  </div>
+
+  <p class="small">
+    Come on, birthday girl! You know this one! 🐱
+  </p>
+
+</section>
+
+
+<!-- SCREEN 3: SUCCESS -->
+
+<section class="screen" id="success">
+
+  <div class="animal">🧸🎉</div>
+
+  <h1>YAYYYY! 🥳</h1>
+
+  <div class="card">
+
+    <h2>Of course, it's SHIFA! 💗</h2>
+
+    <p>
+      The little bear is SO proud of you!
+      <br><br>
+      But wait...
+      <br>
+      There's something waiting just for you.
+      <br><br>
+      I think you should take a look!
+    </p>
+
+    <button onclick="go('present')">
+      Find Your Gift 🎁
+    </button>
+
+  </div>
+
+</section>
+
+
+<!-- SCREEN 4: GIFT -->
+
+<section class="screen" id="present">
+
+  <div class="cat">🐱</div>
+
+  <h1>A Gift For You! 🎀</h1>
+
+  <p>
+    The bear has been hiding this for you!
+  </p>
+
+  <div
+    class="gift"
+    onclick="openGift()"
+    id="gift"
+    role="button"
+    tabindex="0"
+    aria-label="Open birthday gift"
+    onkeydown="if(event.key==='Enter'||event.key===' '){openGift();}"
+  >
+    🎁
+  </div>
+
+  <h2 id="giftText">
+    Tap the gift to open it! 💝
+  </h2>
+
+  <p class="small">
+    I hope you like what's inside! ♡
+  </p>
+
+</section>
+
+
+<!-- SCREEN 5: FINAL LETTER AND PHOTO -->
+
+<section class="screen" id="final">
+
+  <div class="animals">
+    <span class="cat">🐱</span>
+    <span class="animal">🧸</span>
+  </div>
+
+  <h1>Happy Birthday, Shifa! 🎂</h1>
+
+  <div class="card">
+
+    <h2>Dear Shifa, 🌷</h2>
+
+    <p class="letter">
+
+      I don't know if words can ever be enough
+      to wish someone as wonderful as you,
+      but today I still wanted to try.
+
+      <br><br>
+
+      I hope life is always gentle with you.
+      I hope you find happiness in the smallest
+      things, strength during your hardest days,
+      and reasons to smile even when life
+      doesn't go as planned.
+
+      <br><br>
+
+      There are some people who make the world
+      feel a little more beautiful simply by
+      being a part of it. And I hope you never
+      underestimate how special your presence is.
+
+      <br><br>
+
+      I wish you a life filled with moments
+      worth remembering, dreams worth chasing,
+      and people who appreciate the beautiful
+      person you are.
+
+      <br><br>
+
+      And if someday you look back at this
+      little birthday surprise, I hope it
+      brings a smile to your face.
+
+      <br><br>
+
+      Because making you smile, even in
+      the smallest way, is something
+      I would always consider worthwhile.
+
+      <br><br>
+
+      Never lose that beautiful spark in you.
+      The world needs more smiles like yours.
+
+      <br><br>
+
+      <b>Happy Birthday once again, Shifa. ❤️</b>
+
+      <br><br>
+
+      With lots of warmth and the sincerest
+      wishes for your happiness.
+
+    </p>
+
+    <div style="font-size:45px;margin-top:20px">
+      🧸 🐱 💗 🌷
+    </div>
+
+  </div>
+
+
+  <!-- YOUR PHOTO TOGETHER -->
+
+  <div class="photo-section">
+
+    <h2 style="margin-top:25px">
+      One Little Memory... ❤️
+    </h2>
+
+    <p>
+      And here's a moment I wanted to keep.
+    </p>
+
+    <div class="photo-card">
+
+      <img
+        id="ourPhoto"
+        src="./our-photo.webp"
+        alt="A special photograph of Shifa and me"
+        onerror="showPhotoError()"
+      >
+
+      <div id="photoError" class="photo-error">
+        📷 Your photograph could not be loaded.
+        <br><br>
+        Please keep our-photo.webp in the
+        same folder as index.html.
+      </div>
+
+      <div class="photo-caption">
+        Some moments become memories,
+        and some memories become treasures. ❤️
+      </div>
+
+    </div>
+
+  </div>
+
+  <p class="footer">
+    A little birthday memory, made by me. ♡
+    <br><br>
+    Stay happy always, Shifa! 🌸
+  </p>
+
+</section>
+
+
+<script>
+
+// CHANGE BETWEEN SCREENS
+
+function go(id) {
+
+  document.querySelectorAll('.screen')
+    .forEach(screen => {
+      screen.classList.remove('active');
+    });
+
+  document.getElementById(id).classList.add('active');
+
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
+
+}
+
+
+// NAME RIDDLE
+
+function answer(correct) {
+
+  const feedback = document.getElementById('feedback');
+
+  if(correct) {
+
+    feedback.innerHTML =
+      "Correct!! It's YOU, Shifa! 🥳💗";
+
+    document.querySelectorAll('.option')
+      .forEach(button => {
+        button.disabled = true;
+      });
+
+    setTimeout(() => {
+      go('success');
+    }, 1500);
+
+  } else {
+
+    feedback.innerHTML =
+      "Hehe! Try again, Shifa! The cat believes in you! 🐱💕";
+
+  }
+
+}
+
+
+// OPEN THE GIFT
+
+let giftOpened = false;
+
+function openGift() {
+
+  if(giftOpened) return;
+
+  giftOpened = true;
+
+  const gift = document.getElementById('gift');
+  const giftText = document.getElementById('giftText');
+
+  gift.innerHTML = "💝";
+  gift.style.animation = "none";
+
+  giftText.innerHTML =
+    "Surprise! A little happiness just for you! 💗";
+
+  for(let i = 0; i < 35; i++) {
+
+    setTimeout(() => {
+      createHeart();
+    }, i * 80);
+
+  }
+
+  setTimeout(() => {
+    go('final');
+    celebrate();
+  }, 2200);
+
+}
+
+
+// FLOATING HEARTS
+
+function createHeart() {
+
+  const heart = document.createElement('div');
+
+  heart.className = 'heart';
+
+  const decorations = [
+    '💗','💕','✨','🌸','💖','🩷'
+  ];
+
+  heart.innerHTML =
+    decorations[Math.floor(Math.random() * decorations.length)];
+
+  heart.style.left = Math.random() * 100 + 'vw';
+
+  heart.style.fontSize =
+    (15 + Math.random() * 20) + 'px';
+
+  heart.style.animationDuration =
+    (4 + Math.random() * 3) + 's';
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 7000);
+
+}
+
+
+// FINAL CELEBRATION
+
+function celebrate() {
+
+  for(let i = 0; i < 25; i++) {
+
+    setTimeout(createHeart, i * 180);
+
+  }
+
+}
+
+
+// PHOTO ERROR HANDLING
+
+function showPhotoError() {
+
+  document.getElementById('ourPhoto').style.display = 'none';
+
+  document.getElementById('photoError').style.display = 'block';
+
+}
+
+
+// OCCASIONAL FLOATING DECORATIONS
+
+setInterval(() => {
+
+  if(Math.random() > .4) {
+    createHeart();
+  }
+
+}, 1400);
+
+</script>
+
+</body>
+</html>
